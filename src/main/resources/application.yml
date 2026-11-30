@@ -1,0 +1,61 @@
+server:
+  port: 9610
+  servlet:
+    session:
+      timeout: 1800
+  tokenValid: 0
+  captcha-expire-seconds: 60
+  login-rate-limit-per-minute: 20
+  login-max-fail-attempts: 5
+  login-lock-minutes: 15
+  systemId: grantops-ledger
+
+spring:
+  application:
+    name: grantops-ledger
+  profiles:
+    active: h2
+  main:
+    allow-circular-references: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+extDatabase:
+  tableSchema: GRANTOPS
+  tablePrefix: ext
+
+redis:
+  keys:
+    cacheToken: username
+    dictionary: sysdict
+    sessionUser: currentuser
+    userMenus: usermenus
+    systemMenus: sysmenus
+    deviceUuid: deviceId
+    systemRole: sysrole
+
+encryption:
+  keywords: OOOO00OO0OO0O0O00OOOO000OOO0OOO0OOO0000OOO0OOO00000OOOO0OOOO000000OOOO00
+  encryptConf: DD4LL1G6JxNd7KwbCUyzhg==33By6tkvKQiNdWcExQDK7A==
+  algorithm: AES
+  transformation: AES/CBC/PKCS5Padding
+
+file:
+  upload:
+    path: ${user.dir}/uploadfile/
+
+swagger:
+  show: true
+  v3path: /swagger-ui.html,/v3/api-docs,/swagger-ui/**,/webjars/**
+  scanpackage: com.grantops.ledger.controller
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

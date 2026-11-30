@@ -1,0 +1,29 @@
+spring:
+  sql:
+    init:
+      mode: never
+  datasource:
+    primary:
+      url: jdbc:mysql://127.0.0.1:3306/grantops?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false
+      username: root
+      password: change-me
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      initial-size: 5
+      min-idle: 5
+      max-active: 50
+      validation-query: SELECT 1
+      test-while-idle: true
+      dialect: cn.org.rapid_framework.jdbc.dialect.MySQLDialect
+      linkTablePrefix: link_
+    secondary:
+      url: jdbc:mysql://127.0.0.1:3306/grantops?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false
+      username: root
+      password: change-me
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      type: com.alibaba.druid.pool.DruidDataSource
+      initial-size: 0
+      min-idle: 0
+      max-active: 5
+      validation-query: SELECT 1
+      test-while-idle: true

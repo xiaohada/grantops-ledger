@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+uploadfile/
+web/node_modules/
+web/dist/
+*.log
+.DS_Store
